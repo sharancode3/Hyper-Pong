@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crazy Pong — Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <nav>
+      <a href="index.html">Profile</a>
+      <a href="games.html">Games</a>
+      <a href="levels.html">Levels & Game</a>
+      <a href="about.html">About</a>
+      <a href="credits.html">Credits</a>
+    </nav>
+  </header>
+
+  <main class="page-section">
+    <div class="profile-card" style="max-width:560px;margin:18px auto;">
+      <h2 style="margin-bottom:8px">Sign In / Register</h2>
+
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input id="auth-username" placeholder="Username or email" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(5,0,10,0.85);color:#fff" />
+        <input id="auth-password" type="password" placeholder="Password" style="width:160px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(5,0,10,0.85);color:#fff" />
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <button id="btn-register">Create Account</button>
+        <button id="btn-login">Log In</button>
+        <button id="btn-guest">Continue as Guest</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button id="google-signin" style="background:linear-gradient(90deg,#4285F4,#34A853);border:none;padding:10px 12px;border-radius:8px;color:#fff;cursor:pointer">Sign in with Google</button>
+        <p style="font-size:12px;opacity:0.85;margin-top:8px">To enable Google sign-in, set a Google Client ID in browser console:
+          <code>localStorage.setItem('cp_google_client_id','YOUR_CLIENT_ID')</code>
+        </p>
+      </div>
+
+      <p style="margin-top:12px;font-size:13px;opacity:0.9">After signing in you'll be able to sync progress across devices. This is a prototype auth UI — for production use HTTPS and a secure OAuth flow.</p>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

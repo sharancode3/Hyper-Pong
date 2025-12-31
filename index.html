@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crazy Pong — Profile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <nav>
+      <a href="index.html">Profile</a>
+      <a href="games.html">Games</a>
+      <a href="levels.html">Levels & Game</a>
+      <a href="about.html">About</a>
+      <a href="credits.html">Credits</a>
+    </nav>
+  </header>
+
+  <main class="page-section">
+    <h1>Player Profile</h1>
+    <p style="margin:6px 0 14px 0;font-size:14px;opacity:0.85;">
+      Welcome to <strong>Crazy Pong</strong> — neon brick-breaker chaos with 50 levels.
+    </p>
+
+    <div class="profile-card">
+      <label for="player-name-input">Player Name</label>
+      <input id="player-name-input" type="text" placeholder="Enter your name" />
+
+      <div class="profile-info">
+        <p><strong>Current Player:</strong> <span id="player-name-display">Player</span></p>
+        <p><strong>Best Score:</strong> <span id="best-score-display">0</span></p>
+        <p><strong>Highest Unlocked Level:</strong> <span id="max-level-display">1</span> / 50</p>
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+        <button id="signup-btn">Sign Up</button>
+        <button id="login-btn">Log In</button>
+        <button id="logout-btn" style="display:none;">Log Out</button>
+        <span id="server-status" style="margin-left:8px;font-size:13px;opacity:0.85;">Offline</span>
+      </div>
+
+      <p class="profile-note">
+        Your name, best score, and unlocked levels are saved locally in this browser.
+      </p>
+
+      <button id="go-to-game-btn">Go to Levels & Play</button>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

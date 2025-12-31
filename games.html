@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crazy Pong — Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <nav>
+      <a href="index.html">Profile</a>
+      <a href="games.html">Games</a>
+      <a href="levels.html">Levels & Game</a>
+      <a href="about.html">About</a>
+      <a href="credits.html">Credits</a>
+    </nav>
+  </header>
+
+  <main class="page-section">
+    <h1>Games Library</h1>
+    <p style="margin:6px 0 14px 0;font-size:14px;opacity:0.85;">Add and manage your games. Each game can have its own theme and settings.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+      <div class="level-panel">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <img src="" alt="" style="width:76px;height:76px;border-radius:10px;background:linear-gradient(90deg,#ff3b7a,#ffb347);" />
+          <div>
+            <h3 style="margin:0">Crazy Pong</h3>
+            <p style="margin:4px 0 0 0;opacity:0.85;font-size:13px">Neon brick-breaker chaos — 50 levels, revives, powerups.</p>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <a class="level-card" href="levels.html?g=crazy-pong" style="display:inline-block;padding:8px 12px;">Play</a>
+              <button id="customize-crazy">Customize</button>
+            </div>
+          </div>
+        </div>
+        <div id="custom-panel-crazy" style="margin-top:12px;display:none;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.04);">
+          <label>Ball Color <input type="color" id="games-ball-crazy" /></label>
+          <label style="margin-left:8px">Paddle Color <input type="color" id="games-paddle-crazy" /></label>
+          <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end;">
+            <button id="save-crazy">Save</button>
+            <button id="reset-crazy">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- additional game cards could be added here -->
+
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script>
+  // small script to wire customize panel
+  (function(){
+    const customizeBtn = document.getElementById('customize-crazy');
+    const panel = document.getElementById('custom-panel-crazy');
+    const ballInput = document.getElementById('games-ball-crazy');
+    const paddleInput = document.getElementById('games-paddle-crazy');
+    const saveBtn = document.getElementById('save-crazy');
+    const resetBtn = document.getElementById('reset-crazy');
+    const GAME_ID = 'crazy-pong';
+    function sKey(k){return `cp_${GAME_ID}_${k}`;}
+
+    // load existing custom theme
+    try{
+      const raw = localStorage.getItem(sKey('customTheme')) || localStorage.getItem('cp_customTheme');
+      if (raw){
+        const th = JSON.parse(raw);
+        if (th.ballColor) ballInput.value = th.ballColor;
+        if (th.paddleColor) paddleInput.value = th.paddleColor;
+      }
+    }catch(e){}
+
+    customizeBtn.addEventListener('click', ()=>{ panel.style.display = panel.style.display === 'none' ? '' : 'none'; });
+    saveBtn.addEventListener('click', ()=>{
+      const custom = { ballColor: ballInput.value, paddleColor: paddleInput.value, name: 'Custom' };
+      try{ localStorage.setItem(sKey('customTheme'), JSON.stringify(custom)); alert('Saved theme for Crazy Pong'); }catch(e){ alert('Save failed'); }
+    });
+    resetBtn.addEventListener('click', ()=>{
+      try{ localStorage.removeItem(sKey('customTheme')); localStorage.removeItem('cp_customTheme'); alert('Reset theme'); }catch(e){}
+    });
+  })();
+  </script>
+</body>
+</html>
